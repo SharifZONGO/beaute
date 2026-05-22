@@ -1,0 +1,429 @@
+/* ==========================================================================
+   CONFIGURATION DESIGN - STYLE LABLAB.AI (FASO AI HUB)
+   ========================================================================== */
+
+/* 1. RESET & VARIABLES GLOBALES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0f19;
+    color: #cbd5e1;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* Utilitaire pour masquer les sections via JS */
+.hidden { 
+    display: none !important; 
+}
+
+/* 2. BARRE DE NAVIGATION (NAVBAR) */
+.navbar {
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    background-color: rgba(14, 19, 34, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-box {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(to top right, #10b981, #2dd4bf);
+    color: #020617;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.logo h1 {
+    font-size: 20px;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.accent-text { 
+    color: #10b981; 
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dev-tag {
+    font-family: monospace;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.btn-nav {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-nav:hover { 
+    color: #10b981; 
+}
+
+/* 3. STRUCTURATION DES SECTIONS & LAYOUT */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 20px;
+}
+
+/* En-tête de la page (Style Hero Lablab) */
+.hero-section {
+    max-width: 768px;
+    margin-bottom: 64px;
+}
+
+.badge-tag {
+    color: #10b981;
+    font-family: monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background-color: rgba(16, 185, 129, 0.1);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: inline-block;
+}
+
+.main-title {
+    font-size: 42px;
+    color: #ffffff;
+    margin-top: 20px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.hero-desc {
+    color: #94a3b8;
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* 4. GRILLE ET CARTES DES HACKATHONS (LISTE) */
+.hackathon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.hackathon-card {
+    background-color: #0e1322;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hackathon-card:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.05);
+}
+
+.card-body { 
+    padding: 28px; 
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Badges de métadonnées */
+.badge {
+    font-family: monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.date { 
+    background: rgba(16, 185, 129, 0.1); 
+    color: #10b981; 
+    border: 1px solid rgba(16, 185, 129, 0.2); 
+}
+.lieu { 
+    background: rgba(59, 130, 246, 0.1); 
+    color: #3b82f6; 
+    border: 1px solid rgba(59, 130, 246, 0.2); 
+}
+.lieu-alt { 
+    background: rgba(168, 85, 247, 0.1); 
+    color: #a855f7; 
+    border: 1px solid rgba(168, 85, 247, 0.2); 
+}
+
+.card-title {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.card-text {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Zone des statistiques (Prix, Inscrits) */
+.card-stats {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(51, 65, 85, 0.4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: #f1f5f9;
+    margin-top: 4px;
+    font-weight: 500;
+}
+.highlight { 
+    color: #10b981; 
+}
+.highlight-alt { 
+    color: #2dd4bf; 
+}
+
+.card-footer { 
+    padding: 0 28px 28px 28px; 
+}
+
+/* Boutons d'action des cartes */
+.btn-action {
+    width: 100%;
+    background-color: #1e293b;
+    color: #f1f5f9;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover { 
+    background-color: #10b981; 
+    color: #020617; 
+    font-weight: 700;
+}
+
+.btn-action.alt:hover { 
+    background-color: #2dd4bf; 
+    color: #020617; 
+    font-weight: 700;
+}
+
+/* 5. VUE DÉTAILLÉE D'UN HACKATHON */
+.btn-back {
+    background: none;
+    border: none;
+    color: #10b981;
+    font-family: monospace;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 32px;
+    transition: color 0.2s;
+}
+.btn-back:hover { 
+    color: #2dd4bf;
+    text-decoration: underline; 
+}
+
+.detail-hero {
+    background-color: #0e1322;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 48px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.detail-main-title {
+    font-size: 36px;
+    color: #ffffff;
+    margin-top: 16px;
+    font-weight: 700;
+}
+
+.detail-description {
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-top: 16px;
+}
+
+/* 6. FORMULAIRES (INSCRIPTION & SOUMISSION) */
+.forms-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 40px;
+}
+
+.form-box {
+    background-color: #0e1322;
+    border: 1px solid rgba(51, 65, 85, 0.3);
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.border-emerald { border-color: rgba(16, 185, 129, 0.2); }
+.border-blue { border-color: rgba(59, 130, 246, 0.2); }
+
+.form-box h3 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot { 
+    width: 8px; 
+    height: 8px; 
+    border-radius: 50%; 
+}
+.bg-emerald { background-color: #10b981; }
+.bg-blue { background-color: #3b82f6; }
+
+.form-subtitle {
+    font-family: monospace;
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+    margin-bottom: 28px;
+    }
+
+.form-group label {
+    display: block;
+    font-family: monospace;
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    margin-top: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    background-color: #0b0f19;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+.form-group input:focus { 
+    border-color: #10b981;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+}
+
+.file-input {
+    font-size: 13px;
+    color: #94a3b8;
+    padding: 10px 0;
+    border: none !important;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 28px;
+    cursor: pointer;
+    color: #ffffff;
+    transition: opacity 0.2s ease;
+}
+.btn-submit.bg-emerald { background-color: #059669; }
+.btn-submit.bg-blue { background-color: #2563eb; }
+.btn-submit:hover { 
+    opacity: 0.9; 
+}
+
+/* Boîtes de notification de succès */
+.notif {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.4;
+}
+.box-emerald { 
+    background-color: rgba(16, 185, 129, 0.08); 
+    color: #10b981; 
+    border: 1px solid rgba(16, 185, 129, 0.2); 
+}
+.box-blue { 
+    background-color: rgba(59, 130, 246, 0.08); 
+    color: #3b82f6; 
+    border: 1px solid rgba(59, 130, 246, 0.2); 
+}
